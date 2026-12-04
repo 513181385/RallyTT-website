@@ -1,0 +1,178 @@
+(() => {
+  "use strict";
+  const content = window.RALLYTT_CONTENT;
+  const byId = id => document.getElementById(id);
+  const icons = {
+    paper: '<path d="M7 3h7l4 4v14H6V3h1Zm6 0v5h5M9 12h6m-6 4h6"/>',
+    supplementary: '<path d="M8 3h10v15H8zM5 7H3v14h11v-2m-3-12h4m-4 4h4m-4 4h4"/>',
+    dataset: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/>',
+    code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>'
+  };
+  function icon(id) {
+    const span = document.createElement("span");
+    span.className = "resource-icon";
+    span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[id] || icons.paper}</svg>`;
+    return span;
+  }
+  function safeUrl(value) {
+    if (!value || !value.trim()) return "";
+    const raw = value.trim();
+    try {
+      const url = new URL(raw, document.baseURI);
+      return ["http:", "https:", "file:"].includes(url.protocol) ? raw : "";
+    } catch { return ""; }
+  }
+  byId("publication-title").textContent = content.title;
+  byId("venue").textContent = content.venue;
+  byId("affiliation").textContent = content.affiliation;
+  content.authors.forEach(author => {
+    const url = safeUrl(author.url);
+    const el = document.createElement(url ? "a" : "span");
+    el.className = "author";
+    el.textContent = author.name;
+    if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener noreferrer"; }
+    if (author.corresponding) {
+      const mark = document.createElement("sup");
+      mark.textContent = "†";
+      mark.setAttribute("aria-label", "Corresponding author");
+      el.append(mark);
+    }
+    byId("authors").append(el);
+  });
+  content.resources.forEach(resource => {
+    const url = safeUrl(resource.url);
+    const el = document.createElement(url ? "a" : "span");
+    el.className = `resource${url ? "" : " unavailable"}`;
+    el.append(icon(resource.id), document.createTextNode(resource.label));
+    if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener noreferrer"; }
+    else { el.setAttribute("aria-disabled", "true"); el.title = "Link to be added"; }
+    byId("resources").append(el);
+  });
+  function media(item, title) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "media-frame";
+    const src = safeUrl(item.src);
+    if (src) {
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.src = src;
+      if (safeUrl(item.poster)) video.poster = item.poster;
+      video.setAttribute("aria-label", title);
+      const fallback = document.createElement("a");
+      fallback.href = src;
+      fallback.textContent = "Download video";
+      video.append(fallback);
+      wrapper.append(video);
+    } else {
+      wrapper.classList.add("media-placeholder");
+      if (safeUrl(item.poster)) {
+        const img = document.createElement("img");
+        img.src = item.poster;
+        img.alt = title;
+        wrapper.append(img);
+      } else {
+        const graphic = document.createElement("div");
+        graphic.className = "placeholder-graphic";
+        graphic.innerHTML = '<svg viewBox="0 0 72 56" fill="none" aria-hidden="true"><rect x="6" y="7" width="60" height="42" rx="6" stroke="currentColor" stroke-width="1.5"/><path d="m31 20 14 8-14 8V20Z" stroke="currentColor" stroke-width="1.5"/></svg>';
+        if (item.kind === "figure") {
+          graphic.innerHTML = '<svg viewBox="0 0 72 56" fill="none" aria-hidden="true"><rect x="6" y="7" width="60" height="42" rx="6" stroke="currentColor" stroke-width="1.5"/><circle cx="48" cy="20" r="4" stroke="currentColor" stroke-width="1.5"/><path d="m12 42 15-17 11 12 8-7 14 12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+        }
+        const label = document.createElement("p");
+        label.className = "placeholder-title";
+        label.textContent = item.placeholder || "Project overview video";
+        const note = document.createElement("p");
+        note.className = "placeholder-note";
+        note.textContent = item.note || "Video to be added";
+        wrapper.append(graphic, label, note);
+      }
+    }
+    return wrapper;
+  }
+  byId("overview-media").append(media(content.overview, "RallyTT project overview"));
+  byId("overview-caption").textContent = content.overview.caption;
+  content.abstract.forEach(text => {
+    const p = document.createElement("p"); p.textContent = text; byId("abstract").append(p);
+  });
+  byId("dataset-intro").textContent = content.collection.intro;
+  content.stats.forEach(stat => {
+    const group = document.createElement("div");
+    const value = document.createElement("dd"); value.textContent = stat.value;
+    const label = document.createElement("dt"); label.textContent = stat.label;
+    group.append(label, value); byId("stats").append(group);
+  });
+  function demo(item) {
+    const article = document.createElement("article");
+    article.className = "demo";
+    const heading = document.createElement("h3"); heading.textContent = item.title;
+    const description = document.createElement("p"); description.textContent = item.description;
+    article.append(heading, description, media(item, item.title));
+    return article;
+  }
+  function figure(item) {
+    const el = document.createElement("figure");
+    el.className = "research-figure";
+    const src = safeUrl(item.src);
+    if (src) {
+      const link = document.createElement("a");
+      link.href = src;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", "Open full-size image: " + item.alt);
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = item.alt;
+      img.loading = "lazy";
+      link.append(img);
+      el.append(link);
+    } else {
+      const placeholder = media({ placeholder: item.placeholder, note: "Figure to be added", kind: "figure" }, item.alt);
+      placeholder.classList.add("figure-placeholder");
+      el.append(placeholder);
+    }
+    if (item.caption) {
+      const caption = document.createElement("figcaption");
+      caption.textContent = item.caption;
+      el.append(caption);
+    }
+    return el;
+  }
+  function explain(id, title, paragraphs) {
+    const heading = document.createElement("h3"); heading.textContent = title;
+    byId(id).append(heading);
+    paragraphs.forEach(text => {
+      const p = document.createElement("p"); p.textContent = text; byId(id).append(p);
+    });
+  }
+  byId("collection-video").append(demo(content.collection.video));
+  byId("equipment-figure").append(figure(content.collection.equipment));
+  explain("equipment-description", content.collection.equipmentTitle, content.collection.equipmentParagraphs);
+  explain("protocol-description", content.collection.protocolTitle, content.collection.protocolParagraphs);
+  byId("protocol-figure").append(figure(content.collection.protocol));
+  byId("control-intro").textContent = content.control.intro;
+  byId("control-pipeline").append(figure(content.control.pipeline));
+  content.control.singleSkillDemos.forEach(item => byId("single-skill-demos").append(demo(item)));
+  byId("multi-skill-demo").append(demo(content.control.multiSkillDemo));
+  byId("interaction-intro").textContent = content.interaction.intro;
+  byId("interaction-description").textContent = content.interaction.description;
+  byId("interaction-pipeline").append(figure(content.interaction.pipeline));
+  byId("rally-demo").append(demo(content.interaction.rallyDemo));
+  byId("bibtex").textContent = content.bibtex;
+  byId("copy-citation").addEventListener("click", async () => {
+    const button = byId("copy-citation");
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(content.bibtex);
+      button.textContent = "Copied";
+      byId("copy-status").textContent = "Citation copied to clipboard.";
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange(); range.selectNodeContents(byId("bibtex"));
+      selection.removeAllRanges(); selection.addRange(range);
+      button.textContent = "Citation selected";
+      byId("copy-status").textContent = "Press Control+C or Command+C to copy the selected citation.";
+    }
+    setTimeout(() => { button.textContent = "Copy citation"; }, 2500);
+  });
+})();

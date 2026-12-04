@@ -1,0 +1,159 @@
+// 本地私有草稿：没有部署或公开。修改此文件后刷新页面即可。
+// src / poster 留空时显示占位；填写 assets/ 下的相对路径即可接入素材。
+// collection.video：动捕服实拍；control.singleSkillDemos：单技能；
+// control.multiSkillDemo：17 技能；interaction.pipeline：交互流程图；
+// interaction.rallyDemo：对打视频。resources 保留四个入口。
+window.RALLYTT_CONTENT = {
+  "title": "RallyTT: A Motion-Capture Dataset with Benchmarks for Multi-Skill Control and Interaction Modeling in Humanoid Table Tennis",
+  "venue": "AAAI 2027 Main Conference",
+  "authors": [
+    {
+      "name": "Qilin Wang",
+      "url": ""
+    },
+    {
+      "name": "Ziteng Feng",
+      "url": ""
+    },
+    {
+      "name": "Yuming Chen",
+      "url": ""
+    },
+    {
+      "name": "Yinghao Huang",
+      "url": "",
+      "corresponding": true
+    }
+  ],
+  "affiliation": "Great Bay University",
+  "resources": [
+    {
+      "id": "paper",
+      "label": "Paper",
+      "url": "files/paper.pdf"
+    },
+    {
+      "id": "supplementary",
+      "label": "Supplementary",
+      "url": "files/supplementary.pdf"
+    },
+    {
+      "id": "dataset",
+      "label": "Dataset",
+      "url": ""
+    },
+    {
+      "id": "code",
+      "label": "Code",
+      "url": ""
+    }
+  ],
+  "overview": {
+    "src": "assets/overview.mp4",
+    "poster": "assets/overview-poster.jpg",
+    "caption": "RallyTT: full-body table-tennis motion capture, multi-skill humanoid control, and opponent-conditioned interaction modeling."
+  },
+  "abstract": [
+    "Table tennis is a challenging testbed for embodied intelligence, requiring precise racket control, rapid responses to fast ball dynamics, diverse stroke execution, and opponent-aware decision-making. These capabilities require high-quality motion capture data. However, existing datasets mainly target visual perception or partial-body sensing and lack the high-frequency full-body kinematics needed for physics-based humanoid control.",
+    "To address this limitation, we introduce RallyTT, a full-body table-tennis motion capture dataset, containing 1,513 sequences and over 2 million frames collected at 240 Hz from eight skilled players using Xsens IMU suits. Its single-player subset covers 17 fine-grained stroke skills, while its paired-interaction subset captures realistic rallies, including counter-drive, counter-smash and rallies. All participants consented to the public release of their motion data.",
+    "We establish two benchmark tasks based on RallyTT. The multi-skill control benchmark trains a skill-conditioned humanoid controller to execute stable ball returns across all 17 skills. For the interaction benchmark, we train a cross-attention CVAE on paired rally motions to predict a player's body motion conditioned on the opponent's motion history.",
+    "Experiments demonstrate that RallyTT improves control performance over existing smaller-scale table-tennis motion datasets, increasing the average hits by up to 58% on the single-skill control benchmark and by 91% on the multi-skill control benchmark. Results on the interaction benchmark further show that paired rally data supports effective opponent-conditioned response prediction. Together, these findings establish RallyTT as a valuable resource for physically grounded sports control and interaction-aware embodied intelligence."
+  ],
+  "stats": [
+    {
+      "value": "17",
+      "label": "Stroke skills"
+    },
+    {
+      "value": "240 Hz",
+      "label": "Capture rate"
+    },
+    {
+      "value": "8",
+      "label": "Players"
+    },
+    {
+      "value": "1,513",
+      "label": "Motion streams"
+    }
+  ],
+  "bibtex": "@inproceedings{wang2027rallytt,\n  title     = {RallyTT: A Motion-Capture Dataset with Benchmarks for\n               Multi-Skill Control and Interaction Modeling in\n               Humanoid Table Tennis},\n  author    = {Wang, Qilin and Feng, Ziteng and Chen, Yuming\n               and Huang, Yinghao},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  year      = {2027}\n}",
+  "collection": {
+    "intro": "Full-body inertial capture of isolated strokes and two-player rallies.",
+    "video": {
+      "title": "Motion-Capture Recording",
+      "description": "Players wearing motion-capture suits perform table-tennis strokes and rallies.",
+      "src": "",
+      "poster": "",
+      "placeholder": "Motion-capture recording video"
+    },
+    "equipment": {
+      "src": "assets/capture-equipment.png",
+      "alt": "Front and back views of an Xsens motion-capture suit with 17 body-worn IMUs.",
+      "caption": "Placement of the 17 body-worn inertial sensors."
+    },
+    "equipmentTitle": "Wearable Motion Capture",
+    "equipmentParagraphs": [
+      "We use Xsens MVN suits with 17 body-worn IMUs to record full-body motion at 240 Hz. The sensors capture the trunk, head, arms, hands, legs, and feet.",
+      "Each recording session begins with suit calibration and sensor checks. The capture setup records rapid strokes and footwork without requiring a clear camera view of every body segment."
+    ],
+    "protocol": {
+      "src": "assets/collection-protocol.png",
+      "alt": "Collection protocol showing verbally cued isolated strokes, inter-trial pauses, warm-up rallies, competitive play, and coach quality checks.",
+      "caption": "Collection protocols for isolated stroke demonstrations and competitive two-player rallies."
+    },
+    "protocolTitle": "Collection Process",
+    "protocolParagraphs": [
+      "For isolated demonstrations, a coordinator names the target stroke, the player executes the motion, and a short pause separates trials. The dataset covers 17 stroke categories, with three to five repetitions per category in a recording batch.",
+      "For paired recordings, players complete warm-up rallies and then play with their natural techniques. A coach and operator review the takes; recordings with obvious capture artifacts or abnormal execution are repeated."
+    ]
+  },
+  "control": {
+    "intro": "Learning skill-conditioned, physics-based table-tennis control from RallyTT demonstrations.",
+    "pipeline": {
+      "src": "assets/control-pipeline.png",
+      "alt": "Three-stage control pipeline: skill executors, skill-specific commanders, and a composer that blends selected and universal executor actions.",
+      "caption": "The three-stage control pipeline: skill executor pretraining, skill-specific command learning, and multi-skill composition."
+    },
+    "singleSkillDemos": [
+      {
+        "title": "Single-Skill Control",
+        "description": "Skill-conditioned ball returns using one specified stroke.",
+        "src": "",
+        "poster": "",
+        "placeholder": "Single-skill demo"
+      },
+      {
+        "title": "More Single-Skill Demonstrations",
+        "description": "Additional control examples across individual stroke categories.",
+        "src": "",
+        "poster": "",
+        "placeholder": "Additional single-skill demo"
+      }
+    ],
+    "multiSkillDemo": {
+      "title": "17-Skill Control",
+      "description": "Demonstrating the full repertoire of 17 forehand and backhand stroke skills.",
+      "src": "",
+      "poster": "",
+      "placeholder": "17-skill control video"
+    }
+  },
+  "interaction": {
+    "intro": "Predicting a player’s short-term response from the motion histories of both players.",
+    "description": "The interaction benchmark uses a cross-attention conditional variational autoencoder. Self-motion history provides the queries, while the opponent’s history provides the keys and values. The model predicts the responding player’s future motion after a short delay.",
+    "pipeline": {
+      "src": "",
+      "alt": "Opponent-conditioned interaction-model pipeline.",
+      "placeholder": "Interaction Modeling Pipeline",
+      "caption": "A space reserved for the interaction-model pipeline figure."
+    },
+    "rallyDemo": {
+      "title": "Two-Player Rally Demonstration",
+      "description": "Two-player table-tennis rallies and interactive motion sequences.",
+      "src": "",
+      "poster": "",
+      "placeholder": "Two-player rally video"
+    }
+  }
+};
