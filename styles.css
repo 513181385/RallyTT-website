@@ -77,6 +77,7 @@ figcaption{text-align:center;font-size:15px;color:var(--muted);line-height:1.6;m
 .wide-demo{max-width:900px;margin:44px auto 0}
 .interaction{padding-top:60px;padding-bottom:10px}
 .interaction-description{max-width:830px;margin:0 auto 30px}
+.interaction-note{max-width:900px;margin:24px auto 0;color:var(--muted);font-size:15px;line-height:1.6}
 .figure-placeholder{aspect-ratio:2.25/1}
 .interaction .research-figure{margin-bottom:36px}
 @media(max-width:750px){.hardware-layout{grid-template-columns:1fr;gap:28px}.hardware-layout>div:first-child{max-width:600px;margin:auto}.explanation h3{text-align:center}.collection-video{margin-bottom:40px}#control-pipeline{padding:10px;margin-bottom:34px}.interaction{padding-top:40px}.section-nav{gap:7px 18px}.wide-demo{margin-top:34px}}

@@ -241,7 +241,6 @@
 
   content.control.singleSkillDemos.forEach(item => byId("single-skill-demos").append(demo(item)));
   byId("multi-skill-demo").append(demo(content.control.multiSkillDemo));
-  byId("interaction-intro").textContent = content.interaction.intro;
   byId("interaction-description").textContent = content.interaction.description;
   // byId("interaction-pipeline").append(figure(content.interaction.pipeline));
   byId("rally-demo").append(demo(content.interaction.rallyDemo));

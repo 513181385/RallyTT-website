@@ -173,7 +173,6 @@ window.RALLYTT_CONTENT = {
     }
   },
   "interaction": {
-    "intro": "Predicting a player’s short-term response from the motion histories of both players.",
     "description": "The interaction benchmark uses a cross-attention conditional variational autoencoder. Self-motion history provides the queries, while the opponent’s history provides the keys and values. The model predicts the responding player’s future motion after a short delay.",
     "pipeline": {
       "src": "",
@@ -182,11 +181,9 @@ window.RALLYTT_CONTENT = {
       "caption": "A space reserved for the interaction-model pipeline figure."
     },
     "rallyDemo": {
-      "title": "Two-Player Rally Demonstration",
-      "description": "Recorded two-player interaction modeling demonstration.",
       "src": "assets/demos/interaction-demo.mp4",
       "poster": "assets/demos/interaction-poster.jpg",
-      "placeholder": "Two-player rally video"
+      "placeholder": "Two-player interaction modeling video"
     }
   }
 };
