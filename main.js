@@ -57,6 +57,7 @@
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
+      video.muted = Boolean(item.muted);
       video.src = src;
       if (safeUrl(item.poster)) video.poster = item.poster;
       video.setAttribute("aria-label", title);
@@ -105,9 +106,15 @@
   function demo(item) {
     const article = document.createElement("article");
     article.className = "demo";
-    const heading = document.createElement("h3"); heading.textContent = item.title;
-    const description = document.createElement("p"); description.textContent = item.description;
-    article.append(heading, description, media(item, item.title));
+    if (item.title) {
+      const heading = document.createElement("h3"); heading.textContent = item.title;
+      article.append(heading);
+    }
+    if (item.description) {
+      const description = document.createElement("p"); description.textContent = item.description;
+      article.append(description);
+    }
+    article.append(media(item, item.title || "Research demonstration"));
     return article;
   }
   function figure(item) {

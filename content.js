@@ -140,11 +140,9 @@ window.RALLYTT_CONTENT = {
       }
     ],
     "multiSkillDemo": {
-      "title": "17-Skill Control",
-      "description": "Excerpt from the project overview video (04:08–04:51), showing adaptive multi-skill control across the stroke repertoire.",
       "src": "assets/demos/multi-skill-demo.mp4",
       "poster": "assets/demos/multi-skill-poster.jpg",
-      "placeholder": "17-skill control video"
+      "muted": true
     },
     "retargetGallery": {
       "title": "Explore RallyTT Motion Demos",
