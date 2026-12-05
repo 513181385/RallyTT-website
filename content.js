@@ -141,9 +141,9 @@ window.RALLYTT_CONTENT = {
     ],
     "multiSkillDemo": {
       "title": "17-Skill Control",
-      "description": "Demonstrating the full repertoire of 17 forehand and backhand stroke skills.",
-      "src": "",
-      "poster": "",
+      "description": "Excerpt from the project overview video (04:08–04:51), showing adaptive multi-skill control across the stroke repertoire.",
+      "src": "assets/demos/multi-skill-demo.mp4",
+      "poster": "assets/demos/multi-skill-poster.jpg",
       "placeholder": "17-skill control video"
     },
     "retargetGallery": {
@@ -185,9 +185,9 @@ window.RALLYTT_CONTENT = {
     },
     "rallyDemo": {
       "title": "Two-Player Rally Demonstration",
-      "description": "Two-player table-tennis rallies and interactive motion sequences.",
-      "src": "",
-      "poster": "",
+      "description": "Recorded two-player interaction modeling demonstration.",
+      "src": "assets/demos/interaction-demo.mp4",
+      "poster": "assets/demos/interaction-poster.jpg",
       "placeholder": "Two-player rally video"
     }
   }
