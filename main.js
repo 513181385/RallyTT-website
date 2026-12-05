@@ -204,7 +204,7 @@
     image.removeAttribute("src");
     requestAnimationFrame(() => { image.src = `assets/retarget/skill-${code}.gif`; });
     byId("retarget-demo-caption").textContent = skill.kind === "paired"
-      ? "Synchronized pair skeleton preview."
+      ? "Synchronized pair skeleton preview. The sample FBX includes wrist joints but no finger joints."
       : "Looping retargeted character motion.";
   }
   showRetargetSkill(retargetGallery.skills[0]);
