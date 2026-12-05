@@ -137,6 +137,33 @@ window.RALLYTT_CONTENT = {
       "src": "",
       "poster": "",
       "placeholder": "17-skill control video"
+    },
+    "retargetGallery": {
+      "title": "Explore RallyTT Motion Demos",
+      "description": "Select one of 17 stroke skills or four paired interactions to play its looping motion preview.",
+      "skills": [
+      {"id":0,"name":"Forehand drop shot","side":"Forehand","frames":[217,262,295]},
+      {"id":1,"name":"Forehand long push","side":"Forehand","frames":[251,333,417]},
+      {"id":2,"name":"Forehand flick","side":"Forehand","frames":[274,298,322]},
+      {"id":3,"name":"Forehand block","side":"Forehand","frames":[563,587,611]},
+      {"id":4,"name":"Forehand drive","side":"Forehand","frames":[490,514,538]},
+      {"id":5,"name":"Forehand counter-hit","side":"Forehand","frames":[40,64,88]},
+      {"id":6,"name":"Forehand quick pull","side":"Forehand","frames":[167,191,215]},
+      {"id":7,"name":"Forehand slice","side":"Forehand","frames":[162,186,210]},
+      {"id":8,"name":"Forehand loop","side":"Forehand","frames":[202,226,250]},
+      {"id":9,"name":"Backhand drop shot","side":"Backhand","frames":[125,149,173]},
+      {"id":10,"name":"Backhand long push","side":"Backhand","frames":[143,167,191]},
+      {"id":11,"name":"Backhand banana flick","side":"Backhand","frames":[232,256,280]},
+      {"id":12,"name":"Backhand block","side":"Backhand","frames":[95,119,143]},
+      {"id":13,"name":"Backhand drive","side":"Backhand","frames":[150,174,198]},
+      {"id":14,"name":"Backhand rip","side":"Backhand","frames":[177,201,225]},
+      {"id":15,"name":"Backhand slice","side":"Backhand","frames":[213,237,261]},
+      {"id":16,"name":"Backhand loop","side":"Backhand","frames":[234,258,282]},
+      {"id":17,"name":"Counter-drive","side":"Paired interaction","kind":"paired"},
+      {"id":18,"name":"Counter-smash","side":"Paired interaction","kind":"paired"},
+      {"id":19,"name":"Rally with ball","side":"Paired interaction","kind":"paired"},
+      {"id":20,"name":"Rally without ball","side":"Paired interaction","kind":"paired"}
+      ]
     }
   },
   "interaction": {

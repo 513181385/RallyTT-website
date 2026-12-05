@@ -63,6 +63,23 @@
         <h2 id="control-heading">Multi-Skill Humanoid Control</h2>
         <p class="section-intro" id="control-intro"></p>
         <div id="control-pipeline"></div>
+        <section class="retarget-gallery" aria-labelledby="retarget-gallery-title">
+          <div class="retarget-heading">
+            <h3 id="retarget-gallery-title"></h3>
+            <p id="retarget-gallery-description"></p>
+          </div>
+          <div class="skill-groups" id="retarget-skill-groups" aria-label="Choose a skill or paired interaction"></div>
+          <div class="retarget-viewer" aria-live="polite">
+            <header class="retarget-selected">
+              <div><span class="retarget-eyebrow" id="retarget-selected-side"></span><h4 id="retarget-selected-name"></h4></div>
+              <span class="retarget-id" id="retarget-selected-id"></span>
+            </header>
+            <div class="retarget-animation" id="retarget-animation">
+              <img id="retarget-demo-gif" src="" alt="" width="640" height="780" loading="lazy" decoding="async">
+            </div>
+            <p class="retarget-caption" id="retarget-demo-caption"></p>
+          </div>
+        </section>
         <div class="demo-grid" id="single-skill-demos"></div>
         <div class="wide-demo" id="multi-skill-demo"></div>
       </div>

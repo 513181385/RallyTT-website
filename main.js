@@ -152,6 +152,63 @@
   byId("protocol-figure").append(figure(content.collection.protocol));
   byId("control-intro").textContent = content.control.intro;
   byId("control-pipeline").append(figure(content.control.pipeline));
+
+  const retargetGallery = content.control.retargetGallery;
+  byId("retarget-gallery-title").textContent = retargetGallery.title;
+  byId("retarget-gallery-description").textContent = retargetGallery.description;
+  const skillGroups = byId("retarget-skill-groups");
+  const skillButtons = new Map();
+  ["Forehand", "Backhand", "Paired interaction"].forEach(side => {
+    const group = document.createElement("section");
+    group.className = "skill-group";
+    const heading = document.createElement("h4");
+    heading.textContent = side;
+    const list = document.createElement("div");
+    list.className = "skill-chips";
+    list.setAttribute("aria-label", `${side} skills`);
+    retargetGallery.skills.filter(skill => skill.side === side).forEach(skill => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "skill-chip";
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", `Skill ${skill.id}: ${skill.name}`);
+      const id = document.createElement("span");
+      id.className = "skill-chip-id";
+      id.textContent = String(skill.id);
+      const name = document.createElement("span");
+      name.className = "skill-chip-name";
+      name.textContent = skill.side === "Paired interaction" ? skill.name : skill.name.replace(/^Forehand |^Backhand /, "");
+      button.append(id, name);
+      button.addEventListener("click", () => showRetargetSkill(skill));
+      list.append(button);
+      skillButtons.set(skill.id, button);
+    });
+    group.append(heading, list);
+    skillGroups.append(group);
+  });
+
+  function showRetargetSkill(skill) {
+    byId("retarget-selected-id").textContent = `SKILL ${skill.id}`;
+    byId("retarget-selected-name").textContent = skill.name;
+    byId("retarget-selected-side").textContent = skill.side;
+    skillButtons.forEach((button, id) => button.setAttribute("aria-pressed", String(id === skill.id)));
+    const animation = byId("retarget-animation");
+    const image = byId("retarget-demo-gif");
+    const code = String(skill.id).padStart(2, "0");
+    animation.classList.toggle("is-paired", skill.kind === "paired");
+    image.width = skill.kind === "paired" ? 800 : 640;
+    image.height = skill.kind === "paired" ? 450 : 780;
+    image.alt = skill.kind === "paired"
+      ? `Synchronized two-player ${skill.name.toLowerCase()} motion preview`
+      : `${skill.name} retargeted motion preview`;
+    image.removeAttribute("src");
+    requestAnimationFrame(() => { image.src = `assets/retarget/skill-${code}.gif`; });
+    byId("retarget-demo-caption").textContent = skill.kind === "paired"
+      ? "Synchronized pair skeleton preview."
+      : "Looping retargeted character motion.";
+  }
+  showRetargetSkill(retargetGallery.skills[0]);
+
   content.control.singleSkillDemos.forEach(item => byId("single-skill-demos").append(demo(item)));
   byId("multi-skill-demo").append(demo(content.control.multiSkillDemo));
   byId("interaction-intro").textContent = content.interaction.intro;
