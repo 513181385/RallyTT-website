@@ -175,10 +175,9 @@ window.RALLYTT_CONTENT = {
   "interaction": {
     "description": "The interaction benchmark uses a cross-attention conditional variational autoencoder. Self-motion history provides the queries, while the opponent’s history provides the keys and values. The model predicts the responding player’s future motion after a short delay.",
     "pipeline": {
-      "src": "",
-      "alt": "Opponent-conditioned interaction-model pipeline.",
-      "placeholder": "Interaction Modeling Pipeline",
-      "caption": "A space reserved for the interaction-model pipeline figure."
+      "src": "assets/interaction-pipeline.svg",
+      "alt": "Cross-attention fuses self and opponent motion histories; a CVAE encoder or conditional prior supplies a latent code to the decoder, which predicts future motion.",
+      "caption": "Self and opponent motion histories are fused by cross-attention. The CVAE learns a latent response during training and samples from a conditional prior at inference before decoding the responder's future motion."
     },
     "rallyDemo": {
       "src": "assets/demos/interaction-demo.mp4",
