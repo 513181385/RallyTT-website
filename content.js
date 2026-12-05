@@ -92,7 +92,7 @@ window.RALLYTT_CONTENT = {
       ]}
     ]
   },
-  "bibtex": "@inproceedings{wang2027rallytt,\n  title     = {RallyTT: A Motion-Capture Dataset with Benchmarks for\n               Multi-Skill Control and Interaction Modeling in\n               Humanoid Table Tennis},\n  author    = {Wang, Qilin and Feng, Ziteng and Chen, Yuming\n               and Huang, Yinghao},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  year      = {2027}\n}",
+  "bibtex": "@inproceedings{wang2027rallytt,\n  title     = {RallyTT: A Motion-Capture Dataset with Benchmarks for\n               Multi-Skill Control and Interaction Modeling in\n               Humanoid Table Tennis},\n  author    = {Wang, Qilin and Feng, Ziteng and Chen, Yuming and Huang, Yinghao},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  year      = {2027}\n}",
   "collection": {
     "intro": "Full-body inertial capture of isolated strokes and two-player rallies.",
     "equipment": {
