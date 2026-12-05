@@ -1,7 +1,7 @@
 // 本地私有草稿：没有部署或公开。修改此文件后刷新页面即可。
 // src / poster 留空时显示占位；填写 assets/ 下的相对路径即可接入素材。
-// collection.video：动捕服实拍；control.singleSkillDemos：单技能；
-// control.multiSkillDemo：17 技能；interaction.pipeline：交互流程图；
+// control.singleSkillDemos：单技能；control.multiSkillDemo：17 技能；
+// interaction.pipeline：交互流程图；
 // interaction.rallyDemo：对打视频。resources 保留四个入口。
 window.RALLYTT_CONTENT = {
   "title": "RallyTT: A Motion-Capture Dataset with Benchmarks for Multi-Skill Control and Interaction Modeling in Humanoid Table Tennis",
@@ -39,8 +39,8 @@ window.RALLYTT_CONTENT = {
     },
     {
       "id": "dataset",
-      "label": "Dataset",
-      "url": ""
+      "label": "Request Dataset",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSc3noQVh5O1IuYhV6vc1c5E-sm-NdiEwvniFUzV5I18N1ZbMQ/viewform"
     },
     {
       "id": "code",
@@ -57,7 +57,7 @@ window.RALLYTT_CONTENT = {
     "Table tennis is a challenging testbed for embodied intelligence, requiring precise racket control, rapid responses to fast ball dynamics, diverse stroke execution, and opponent-aware decision-making. These capabilities require high-quality motion capture data. However, existing datasets mainly target visual perception or partial-body sensing and lack the high-frequency full-body kinematics needed for physics-based humanoid control.",
     "To address this limitation, we introduce RallyTT, a full-body table-tennis motion capture dataset, containing 1,513 sequences and over 2 million frames collected at 240 Hz from eight skilled players using Xsens IMU suits. Its single-player subset covers 17 fine-grained stroke skills, while its paired-interaction subset captures realistic rallies, including counter-drive, counter-smash and rallies. All participants consented to the public release of their motion data.",
     "We establish two benchmark tasks based on RallyTT. The multi-skill control benchmark trains a skill-conditioned humanoid controller to execute stable ball returns across all 17 skills. For the interaction benchmark, we train a cross-attention CVAE on paired rally motions to predict a player's body motion conditioned on the opponent's motion history.",
-    "Experiments demonstrate that RallyTT improves control performance over existing smaller-scale table-tennis motion datasets, increasing the average hits by up to 58% on the single-skill control benchmark and by 91% on the multi-skill control benchmark. Results on the interaction benchmark further show that paired rally data supports effective opponent-conditioned response prediction. Together, these findings establish RallyTT as a valuable resource for physically grounded sports control and interaction-aware embodied intelligence."
+    "Experiments show that RallyTT can effectively increase return counts in both single-skill and multi-skill control. For example, Forehand Slice improves by 58% on the single-skill benchmark, while adaptive multi-skill performance improves by 91%. Results on the interaction benchmark further show that paired rally data supports effective opponent-conditioned response prediction. Together, these findings establish RallyTT as a valuable resource for physically grounded sports control and interaction-aware embodied intelligence."
   ],
   "stats": [
     {
@@ -77,16 +77,24 @@ window.RALLYTT_CONTENT = {
       "label": "Motion streams"
     }
   ],
+  "distribution": {
+    "intro": "Explore all 21 categories in the motion library. The chart reports raw motion-stream counts by category.",
+    "total": 1513,
+    "groups": [
+      {"title":"Forehand strokes · 230 streams","categories":[
+        {"id":0,"name":"Forehand drop shot","count":27},{"id":1,"name":"Forehand long push","count":24},{"id":2,"name":"Forehand flick","count":26},{"id":3,"name":"Forehand block","count":30},{"id":4,"name":"Forehand drive","count":27},{"id":5,"name":"Forehand counter-hit","count":24},{"id":6,"name":"Forehand quick pull","count":24},{"id":7,"name":"Forehand slice","count":24},{"id":8,"name":"Forehand loop","count":24}
+      ]},
+      {"title":"Backhand strokes · 194 streams","categories":[
+        {"id":9,"name":"Backhand drop shot","count":23},{"id":10,"name":"Backhand long push","count":24},{"id":11,"name":"Backhand banana flick","count":25},{"id":12,"name":"Backhand block","count":24},{"id":13,"name":"Backhand drive","count":26},{"id":14,"name":"Backhand rip","count":24},{"id":15,"name":"Backhand slice","count":24},{"id":16,"name":"Backhand loop","count":24}
+      ]},
+      {"title":"Paired interactions · 1,089 player streams","categories":[
+        {"id":17,"name":"Counter-drive","count":35},{"id":18,"name":"Counter-smash","count":20},{"id":19,"name":"Rally with ball","count":1012},{"id":20,"name":"Rally without ball","count":22}
+      ]}
+    ]
+  },
   "bibtex": "@inproceedings{wang2027rallytt,\n  title     = {RallyTT: A Motion-Capture Dataset with Benchmarks for\n               Multi-Skill Control and Interaction Modeling in\n               Humanoid Table Tennis},\n  author    = {Wang, Qilin and Feng, Ziteng and Chen, Yuming\n               and Huang, Yinghao},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  year      = {2027}\n}",
   "collection": {
     "intro": "Full-body inertial capture of isolated strokes and two-player rallies.",
-    "video": {
-      "title": "Motion-Capture Recording",
-      "description": "Players wearing motion-capture suits perform table-tennis strokes and rallies.",
-      "src": "",
-      "poster": "",
-      "placeholder": "Motion-capture recording video"
-    },
     "equipment": {
       "src": "assets/capture-equipment.png",
       "alt": "Front and back views of an Xsens motion-capture suit with 17 body-worn IMUs.",

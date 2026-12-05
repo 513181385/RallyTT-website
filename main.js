@@ -145,11 +145,34 @@
       const p = document.createElement("p"); p.textContent = text; byId(id).append(p);
     });
   }
-  byId("collection-video").append(demo(content.collection.video));
   byId("equipment-figure").append(figure(content.collection.equipment));
   explain("equipment-description", content.collection.equipmentTitle, content.collection.equipmentParagraphs);
   explain("protocol-description", content.collection.protocolTitle, content.collection.protocolParagraphs);
   byId("protocol-figure").append(figure(content.collection.protocol));
+  byId("explore-intro").textContent = content.distribution.intro;
+  const distribution = byId("distribution");
+  content.distribution.groups.forEach(groupData => {
+    const group = document.createElement("section");
+    group.className = "distribution-group";
+    const heading = document.createElement("h3"); heading.textContent = groupData.title;
+    const list = document.createElement("div"); list.className = "distribution-list";
+    const max = Math.max(...groupData.categories.map(item => item.count));
+    groupData.categories.forEach(item => {
+      const row = document.createElement("div"); row.className = "distribution-row";
+      row.setAttribute("aria-label", `${item.name}: ${item.count} motion streams`);
+      const label = document.createElement("span"); label.className = "distribution-label";
+      label.append(document.createTextNode(`${item.id} · ${item.name}`));
+      const value = document.createElement("span"); value.className = "distribution-count"; value.textContent = item.count.toLocaleString();
+      const track = document.createElement("span"); track.className = "distribution-track";
+      const bar = document.createElement("span"); bar.className = "distribution-bar";
+      bar.style.width = `${Math.max(2, item.count / max * 100)}%`;
+      track.append(bar); row.append(label, track, value); list.append(row);
+    });
+    group.append(heading, list); distribution.append(group);
+  });
+  const distNote = document.createElement("p"); distNote.className = "distribution-note";
+  distNote.textContent = `${content.distribution.total.toLocaleString()} motion streams in total. Paired-interaction counts include one stream per player.`;
+  distribution.append(distNote);
   byId("control-intro").textContent = content.control.intro;
   byId("control-pipeline").append(figure(content.control.pipeline));
 

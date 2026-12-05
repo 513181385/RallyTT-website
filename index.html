@@ -24,6 +24,7 @@
     <nav class="resources" id="resources" aria-label="Research resources"></nav>
     <nav class="section-nav" aria-label="Page sections">
       <a href="#dataset-heading">Data Collection</a>
+      <a href="#explore-heading">Explore Motions</a>
       <a href="#control-heading">Multi-Skill Control</a>
       <a href="#interaction-heading">Interaction Modeling</a>
     </nav>
@@ -47,7 +48,6 @@
       <h2 id="dataset-heading">Data Collection</h2>
       <p class="section-intro" id="dataset-intro"></p>
       <dl class="stats" id="stats"></dl>
-      <div class="collection-video" id="collection-video"></div>
       <div class="hardware-layout">
         <div id="equipment-figure"></div>
         <div class="explanation" id="equipment-description"></div>
@@ -58,29 +58,37 @@
       </div>
     </section>
 
+    <section class="section-wide explore" aria-labelledby="explore-heading">
+      <h2 id="explore-heading">Explore RallyTT Motion Demos</h2>
+      <p class="section-intro" id="explore-intro"></p>
+      <div class="distribution" id="distribution" aria-label="Motion streams by category"></div>
+      <section class="retarget-gallery" aria-labelledby="retarget-gallery-title">
+        <div class="retarget-heading">
+          <h3 id="retarget-gallery-title"></h3>
+          <p id="retarget-gallery-description"></p>
+        </div>
+        <div class="skill-groups" id="retarget-skill-groups" aria-label="Choose a skill or paired interaction"></div>
+        <div class="retarget-viewer" aria-live="polite">
+          <header class="retarget-selected">
+            <div><span class="retarget-eyebrow" id="retarget-selected-side"></span><h4 id="retarget-selected-name"></h4></div>
+            <span class="retarget-id" id="retarget-selected-id"></span>
+          </header>
+          <div class="retarget-animation" id="retarget-animation">
+            <img id="retarget-demo-gif" src="" alt="" width="640" height="780" loading="lazy" decoding="async">
+          </div>
+          <p class="retarget-caption" id="retarget-demo-caption"></p>
+        </div>
+      </section>
+    </section>
+
     <section class="band control" aria-labelledby="control-heading">
       <div class="section-wide">
         <h2 id="control-heading">Multi-Skill Humanoid Control</h2>
         <p class="section-intro" id="control-intro"></p>
         <div id="control-pipeline"></div>
-        <section class="retarget-gallery" aria-labelledby="retarget-gallery-title">
-          <div class="retarget-heading">
-            <h3 id="retarget-gallery-title"></h3>
-            <p id="retarget-gallery-description"></p>
-          </div>
-          <div class="skill-groups" id="retarget-skill-groups" aria-label="Choose a skill or paired interaction"></div>
-          <div class="retarget-viewer" aria-live="polite">
-            <header class="retarget-selected">
-              <div><span class="retarget-eyebrow" id="retarget-selected-side"></span><h4 id="retarget-selected-name"></h4></div>
-              <span class="retarget-id" id="retarget-selected-id"></span>
-            </header>
-            <div class="retarget-animation" id="retarget-animation">
-              <img id="retarget-demo-gif" src="" alt="" width="640" height="780" loading="lazy" decoding="async">
-            </div>
-            <p class="retarget-caption" id="retarget-demo-caption"></p>
-          </div>
-        </section>
+        <h3 class="control-subheading">Single-Skill Control</h3>
         <div class="demo-grid" id="single-skill-demos"></div>
+        <h3 class="control-subheading">Multi-Skill Control</h3>
         <div class="wide-demo" id="multi-skill-demo"></div>
       </div>
     </section>
@@ -100,6 +108,6 @@
       <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
     </section>
   </main>
-  <footer><strong>RallyTT</strong><p>Great Bay University · AAAI 2027 Main Conference</p><p class="credit">Layout inspired by <a href="https://jiashunwang.github.io/PhysicsPingPong/" target="_blank" rel="noopener noreferrer">PhysicsPingPong</a> and <a href="https://ingrid789.github.io/SkillMimic/" target="_blank" rel="noopener noreferrer">SkillMimic</a>.</p></footer>
+  <footer><strong>RallyTT</strong><p>Great Bay University · AAAI 2027 Main Conference</p></footer>
 </body>
 </html>
