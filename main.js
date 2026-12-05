@@ -204,7 +204,7 @@
     image.removeAttribute("src");
     requestAnimationFrame(() => { image.src = `assets/retarget/skill-${code}.gif`; });
     byId("retarget-demo-caption").textContent = skill.kind === "paired"
-      ? "Retargeted paired motion with rackets attached to each right hand using the simulator’s fixed hand offset. Motion files do not contain finger joints or independent racket tracks."
+      ? "Direct RallyTT paired-motion preview using the simulator’s player placement and facing. Rackets use the simulator’s fixed right-hand attachment offset."
       : "Looping retargeted character motion.";
   }
   showRetargetSkill(retargetGallery.skills[0]);
