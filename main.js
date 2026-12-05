@@ -243,7 +243,7 @@
   byId("multi-skill-demo").append(demo(content.control.multiSkillDemo));
   byId("interaction-intro").textContent = content.interaction.intro;
   byId("interaction-description").textContent = content.interaction.description;
-  byId("interaction-pipeline").append(figure(content.interaction.pipeline));
+  // byId("interaction-pipeline").append(figure(content.interaction.pipeline));
   byId("rally-demo").append(demo(content.interaction.rallyDemo));
   byId("bibtex").textContent = content.bibtex;
   byId("copy-citation").addEventListener("click", async () => {
