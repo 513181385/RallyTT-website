@@ -204,7 +204,7 @@
     image.removeAttribute("src");
     requestAnimationFrame(() => { image.src = `assets/retarget/skill-${code}.gif`; });
     byId("retarget-demo-caption").textContent = skill.kind === "paired"
-      ? "Both matching character models are driven by the recorded RallyTT paired motions, with player placement and facing taken from the simulator setup."
+      ? "Two matching characters retargeted from synchronized RallyTT motion capture, preserving the recorded player positions, orientations, and timing."
       : "Looping retargeted character motion.";
   }
   showRetargetSkill(retargetGallery.skills[0]);
