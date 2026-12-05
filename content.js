@@ -125,18 +125,18 @@ window.RALLYTT_CONTENT = {
     },
     "singleSkillDemos": [
       {
-        "title": "Single-Skill Control",
-        "description": "Skill-conditioned ball returns using one specified stroke.",
-        "src": "",
+        "title": "Forehand",
+        "description": "Single-skill control with forehand strokes.",
+        "src": "assets/demos/single-skill-forehand.mp4",
         "poster": "",
-        "placeholder": "Single-skill demo"
+        "placeholder": "Forehand single-skill demo"
       },
       {
-        "title": "More Single-Skill Demonstrations",
-        "description": "Additional control examples across individual stroke categories.",
-        "src": "",
+        "title": "Backhand",
+        "description": "Single-skill control with backhand strokes.",
+        "src": "assets/demos/single-skill-backhand.mp4",
         "poster": "",
-        "placeholder": "Additional single-skill demo"
+        "placeholder": "Backhand single-skill demo"
       }
     ],
     "multiSkillDemo": {
