@@ -63,9 +63,6 @@
   <g fill="#f5e8d8" stroke="#c68635" stroke-width="1.5">
     <rect x="410" y="380" width="30" height="19" rx="5"/><rect x="448" y="380" width="30" height="19" rx="5"/><rect x="486" y="380" width="30" height="19" rx="5"/><rect x="524" y="380" width="30" height="19" rx="5"/>
   </g>
-  <g stroke="#9aafc1" stroke-width="1.5" opacity=".85">
-    <path d="M425 328 425 380M425 328 463 380M463 328 501 380M501 328 539 380M539 328 463 380"/>
-  </g>
   <text x="410" y="438" class="small muted">opponent-conditioned context</text>
   <rect x="410" y="455" width="225" height="55" rx="12" fill="#edf4f8" stroke="#c9d9e5" stroke-width="1.5"/>
   <text x="432" y="490" class="label" fill="#286b9f">Context  c</text>
