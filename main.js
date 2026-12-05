@@ -204,7 +204,7 @@
     image.removeAttribute("src");
     requestAnimationFrame(() => { image.src = `assets/retarget/skill-${code}.gif`; });
     byId("retarget-demo-caption").textContent = skill.kind === "paired"
-      ? "Synchronized pair skeleton and racket preview. Rackets are visual props; the FBX samples have wrist joints but no finger joints."
+      ? "Retargeted paired motion with rackets attached to each right hand using the simulator’s fixed hand offset. Motion files do not contain finger joints or independent racket tracks."
       : "Looping retargeted character motion.";
   }
   showRetargetSkill(retargetGallery.skills[0]);
