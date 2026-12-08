@@ -25,6 +25,7 @@
   byId("publication-title").textContent = content.title;
   byId("venue").textContent = content.venue;
   byId("affiliation").textContent = content.affiliation;
+  byId("authors").replaceChildren();
   content.authors.forEach(author => {
     const url = safeUrl(author.url);
     const el = document.createElement(url ? "a" : "span");
