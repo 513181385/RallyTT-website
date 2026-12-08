@@ -21,7 +21,7 @@ window.RALLYTT_CONTENT = {
     },
     {
       "name": "Yinghao Huang",
-      "url": "",
+      "url": "https://scholar.google.com/citations?user=C3KJzwEAAAAJ",
       "corresponding": true
     }
   ],
