@@ -2,7 +2,7 @@
 // src / poster 留空时显示占位；填写 assets/ 下的相对路径即可接入素材。
 // control.singleSkillDemos：单技能；control.multiSkillDemo：17 技能；
 // interaction.pipeline：交互流程图；
-// interaction.rallyDemo：对打视频。resources 包含论文、补充材料、数据集、代码和联系入口。
+// interaction.rallyDemo：对打视频。resources 保留四个入口。
 window.RALLYTT_CONTENT = {
   "title": "RallyTT: A Motion-Capture Dataset with Benchmarks for Multi-Skill Control and Interaction Modeling in Humanoid Table Tennis",
   "venue": "AAAI 2027 Main Conference",
@@ -45,12 +45,7 @@ window.RALLYTT_CONTENT = {
     {
       "id": "code",
       "label": "Code",
-      "url": ""
-    },
-    {
-      "id": "contact",
-      "label": "Contact Us",
-      "url": "mailto:wql513181385@outlook.com"
+      "url": "https://github.com/wangqilin570/RallyTT"
     }
   ],
   "overview": {

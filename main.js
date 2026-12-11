@@ -6,8 +6,7 @@
     paper: '<path d="M7 3h7l4 4v14H6V3h1Zm6 0v5h5M9 12h6m-6 4h6"/>',
     supplementary: '<path d="M8 3h10v15H8zM5 7H3v14h11v-2m-3-12h4m-4 4h4m-4 4h4"/>',
     dataset: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/>',
-    code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>',
-    contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>'
+    code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>'
   };
   function icon(id) {
     const span = document.createElement("span");
@@ -20,7 +19,7 @@
     const raw = value.trim();
     try {
       const url = new URL(raw, document.baseURI);
-      return ["http:", "https:", "file:", "mailto:"].includes(url.protocol) ? raw : "";
+      return ["http:", "https:", "file:"].includes(url.protocol) ? raw : "";
     } catch { return ""; }
   }
   byId("publication-title").textContent = content.title;
@@ -46,10 +45,7 @@
     const el = document.createElement(url ? "a" : "span");
     el.className = `resource${url ? "" : " unavailable"}`;
     el.append(icon(resource.id), document.createTextNode(resource.label));
-    if (url) {
-      el.href = url;
-      if (!url.startsWith("mailto:")) { el.target = "_blank"; el.rel = "noopener noreferrer"; }
-    }
+    if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener noreferrer"; }
     else { el.setAttribute("aria-disabled", "true"); el.title = "Link to be added"; }
     byId("resources").append(el);
   });
